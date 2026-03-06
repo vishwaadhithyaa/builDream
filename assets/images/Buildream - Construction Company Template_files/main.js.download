@@ -1,0 +1,219 @@
+// ========================================
+// Initialize AOS immediately (outside DOMContentLoaded)
+// Script is at bottom of body, so DOM is ready
+// ========================================
+AOS.init({
+  duration: 800,
+  easing: 'slide',
+  once: true
+});
+
+window.addEventListener('load', function() {
+  AOS.refresh();
+});
+
+// ========================================
+// Main Initialization
+// ========================================
+document.addEventListener('DOMContentLoaded', function() {
+  'use strict';
+
+  // Testimonial Carousel (Swiper)
+  initTestimonialCarousel();
+
+  // Counter Animation
+  initCounterAnimation();
+
+  // Lightbox (GLightbox)
+  initLightbox();
+
+  // Smooth Scroll
+  initSmoothScroll();
+
+  // Before/After Sliders
+  initBeforeAfterSliders();
+});
+
+// ========================================
+// Testimonial Carousel (Swiper)
+// ========================================
+function initTestimonialCarousel() {
+  var carouselEl = document.querySelector('.carousel-testimony');
+  if (!carouselEl) return;
+
+  // Wrap existing items in swiper structure
+  wrapSwiperSlides(carouselEl);
+
+  // Add pagination container
+  var pagination = document.createElement('div');
+  pagination.className = 'swiper-pagination';
+  carouselEl.appendChild(pagination);
+
+  new Swiper('.carousel-testimony', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    },
+    breakpoints: {
+      600: {
+        slidesPerView: 2,
+        spaceBetween: 20
+      },
+      1000: {
+        slidesPerView: 3,
+        spaceBetween: 20
+      }
+    }
+  });
+}
+
+// Helper to wrap slides for Swiper
+function wrapSwiperSlides(container) {
+  if (container.querySelector('.swiper-wrapper')) return;
+
+  var children = Array.from(container.children);
+  var wrapper = document.createElement('div');
+  wrapper.className = 'swiper-wrapper';
+
+  children.forEach(function(child) {
+    // Convert .item to .swiper-slide
+    child.classList.remove('item');
+    child.classList.add('swiper-slide');
+    wrapper.appendChild(child);
+  });
+
+  container.appendChild(wrapper);
+}
+
+// ========================================
+// Counter Animation
+// ========================================
+function initCounterAnimation() {
+  var counterSection = document.querySelector('.section-counter');
+  if (!counterSection) return;
+
+  var animationDuration = 2000;
+  var frameDuration = 1000 / 60;
+  var totalFrames = Math.round(animationDuration / frameDuration);
+  var easeOutQuad = function(t) { return t * (2 - t); };
+
+  function numberWithCommas(n) {
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function animateCountUp(el) {
+    var frame = 0;
+    var countTo = parseInt(el.innerHTML, 10);
+
+    var counter = setInterval(function() {
+      frame++;
+      var progress = easeOutQuad(frame / totalFrames);
+      var currentCount = Math.round(countTo * progress);
+
+      if (parseInt(el.innerHTML, 10) !== currentCount) {
+        el.innerHTML = numberWithCommas(currentCount);
+      }
+
+      if (frame === totalFrames) {
+        clearInterval(counter);
+      }
+    }, frameDuration);
+  }
+
+  function runAnimations() {
+    var countupEls = document.querySelectorAll('.countup');
+    countupEls.forEach(animateCountUp);
+  }
+
+  // IntersectionObserver for triggering animation
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !entry.target.classList.contains('viewed')) {
+        entry.target.classList.add('viewed');
+        runAnimations();
+      }
+    });
+  }, { threshold: 0.2 });
+
+  observer.observe(counterSection);
+}
+
+// ========================================
+// Lightbox (GLightbox)
+// ========================================
+function initLightbox() {
+  if (typeof GLightbox === 'undefined') return;
+
+  GLightbox({
+    selector: '.glightbox',
+    skin: 'clean',
+    touchNavigation: true,
+    loop: true,
+    autoplayVideos: true,
+    closeButton: true,
+    openEffect: 'fade',
+    closeEffect: 'fade',
+    draggable: true,
+    zoomable: true,
+    preload: true,
+    svg: {
+      close: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+      next: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>',
+      prev: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>'
+    }
+  });
+}
+
+// ========================================
+// Smooth Scroll
+// ========================================
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var href = this.getAttribute('href');
+      if (href === '#') return;
+
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+}
+
+// ========================================
+// Before/After Sliders
+// ========================================
+function initBeforeAfterSliders() {
+  var sliders = document.querySelectorAll('.before-after-slider');
+  if (!sliders.length) return;
+
+  sliders.forEach(function(slider) {
+    var container = slider.closest('.before-after-container');
+    if (!container) return;
+
+    var beforeImg = container.querySelector('.before-img');
+    var afterImg = container.querySelector('.after-img');
+
+    function updateSlider(value) {
+      var percent = value + '%';
+      beforeImg.style.clipPath = 'inset(0 ' + (100 - value) + '% 0 0)';
+      afterImg.style.clipPath = 'inset(0 0 0 ' + value + '%)';
+    }
+
+    slider.addEventListener('input', function() {
+      updateSlider(this.value);
+    });
+
+    // Initialize at 50%
+    updateSlider(50);
+  });
+}

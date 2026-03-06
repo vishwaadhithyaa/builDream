@@ -1,0 +1,339 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-wrap: pretty;
+  /* border: 1px solid red; */
+  /* border: 1px solid black; */
+}
+
+:root {
+  --primaryColor: #be9c79;
+  --secondaryColor: #666666;
+  --tertiaryColor: #333333;
+  --darkColor: #000000;
+  --lightColor: #ffffff;
+  --regularFont: 1.6rem;
+  --headingFont: 2.5rem;
+  --ffPrimary: 'Poppins', Arial, sans-serif;
+  --ffSecondary: "Merienda", cursive;
+}
+
+html {
+  font-size: 62.5%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f8f8;
+  font-family: var(--ffPrimary);
+  color: var(--darkColor);
+  font-size: var(--regularFont);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  /* border: 1px solid black; */
+}
+
+
+/* h1,
+h2,
+h3,
+h4,
+h6,
+p {
+  text-wrap: balance;
+} */
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background-color: var(--primaryColor);
+  font-family: var(--ffPrimary);
+  color: var(--lightColor);
+  font-size: var(--regularFont);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.1rem;
+
+  cursor: pointer;
+  border: none;
+  border-radius: 0rem;
+  padding: 1.5rem 3rem;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--darkColor);
+  color: var(--lightColor);
+  transition: background-color 0.2s ease;
+}
+
+.heroSection {
+  background-image: url(./assets/images/bg_1.avif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  padding: 22rem 0rem;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.heroSection::before {
+  inset: 0;
+  content: "";
+  background-color: rgb(0, 0, 0, 0.5);
+  position: absolute;
+
+}
+
+.heroSectionContainer {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.welcomeBlock {
+  background-image: url(./assets/images/about.avif);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  padding: 32rem 0rem;
+}
+
+.appoinmentBlock1 {
+  background-image: url(./assets/images/bg_4.avif);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 8rem 0rem;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.aboutUsBlock {
+  background-image: url(./assets/images/bg_3.avif);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+.clients {
+  background-image: url(./assets/images/bg_2.avif);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+.clients::before {
+  inset: 0;
+  content: "";
+  background-color: rgb(0, 0, 0, 0.5);
+  position: absolute;
+}
+
+.clientsContainer {
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.team-img {
+  height: 290px;
+  /* Set same height for all images */
+  overflow: hidden;
+}
+
+.team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Important: keeps image proportional */
+}
+
+.team-card {
+  background: #fff;
+  overflow: hidden;
+  transition: 0.4s ease;
+  height: 100%;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.team-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.team-img img {
+  width: 100%;
+  transition: 0.4s ease;
+}
+
+/* Zoom effect */
+.team-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Social Icons */
+.social-icons {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transition: 0.4s ease;
+}
+
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  background: #333;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  background: #ff8c00;
+}
+
+/* Show icons only on hover */
+.team-card:hover .social-icons {
+  opacity: 1;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  height: 320px;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: 0.4s ease;
+}
+
+/* Search Icon - Top Right */
+.search-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #ff8c00;
+  padding: 12px 15px;
+  color: #fff;
+  font-size: 18px;
+}
+
+/* Bottom Text */
+.overlay-content {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #fff;
+}
+
+/* Hover Effects */
+.project-card:hover img {
+  transform: scale(1.1);
+}
+
+.project-card:hover .overlay {
+  opacity: 1;
+}
+
+.line {
+  display: inline-block;
+  width: 30px;
+  /* length of underscore */
+  height: 2px;
+  /* thickness */
+  background-color: #ddd;
+  margin: 0 4px;
+}
+
+.line.active {
+  background-color: #ffa62b;
+  /* active color */
+}
+
+.faqBlock2 {
+  background-image: url(./assets/images/bg_2.avif);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  min-height: 100%;
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+/* Overlay */
+.faqBlock2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(204, 200, 200, .92);
+  z-index: -1;
+}
+
+.contactliA {
+  height: 40px;
+  width: 40px;
+  margin: 2px;
+  display: block;
+  color: #ffa62b;
+  border-radius: 2px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
