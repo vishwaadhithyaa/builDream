@@ -337,3 +337,42 @@ button:hover {
   align-items: center;
   justify-content: center;
 }
+.happyClients{
+  padding:100px 0;
+  background:#f9f9f9;
+}
+
+/* card */
+.client-card{
+  background:white;
+  border-radius:8px;
+  transition:all 0.3s ease;
+}
+
+/* active card */
+.client-card.active{
+  transform:scale(1.05);
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+
+/* bottom lines */
+.line{
+  width:40px;
+  height:4px;
+  background:#ddd;
+  display:inline-block;
+  margin:6px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* hover line */
+.line:hover{
+  background:#ffa62b;
+}
+
+/* active line */
+.line.active{
+  background:#ffa62b;
+  width:50px;
+}
